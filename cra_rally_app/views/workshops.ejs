@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Workshops - eNno Bootstrap Template</title>
+
+  <link href="assets/img/favicon.png" rel="icon" />
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon" />
+
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin />
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet" />
+  <link href="assets/css/main.css" rel="stylesheet" />
+</head>
+
+<body>
+  <header class="header d-flex align-items-center sticky-top">
+    <div class="container-fluid container-xl d-flex align-items-center">
+      <a href="/index" class="logo d-flex align-items-center me-auto">
+        <h1 class="sitename">
+          <img src="assets/img/logo2-removebg-preview.png" alt="Logo" />
+        </h1>
+      </a>
+      <nav class="navmenu">
+        <ul>
+          <li><a href="/index">Página Inicial</a></li>
+          <li><a href="/escolas">Escolas</a></li>
+          <li><a href="/universidades">Universidades</a></li>
+          <li><a href="/workshops" class="active">Workshops</a></li>
+          <li><a href="/empresas">Empresas</a></li>
+          <li><a href="#contact">Contato</a></li>
+        </ul>
+      </nav>
+      <a class="btn-getstarted" href="/login">Login</a>
+      <a class="btn-getstarted" href="/signup">Sign Up</a>
+    </div>
+  </header>
+
+  <main class="main">
+    <% if (user && user.role !== 'normal' && user.role !== 'gestor_escolas' && user.role !== 'gestor_universidades' && user.role !== 'gestor_empresas') { %>
+      <center>
+        <a href="/workshops/create" class="btn btn-primary">Criar Workshop</a>
+      </center>
+    <% } %>   
+    <section class="search-bar container">
+      <input type="text" id="searchName" placeholder="Filtrar por Nome" class="form-control" />
+      <select id="filterDuration" class="form-control">
+        <option value="">Todas as Durações</option>
+        <option value="4">4 meses</option>
+        <option value="5">5 meses</option>
+        <option value="6">6 meses</option>
+      </select>
+      <select id="filterEnrollment" class="form-control">
+        <option value="">Todas as Inscrições</option>
+        <option value="Abertas">Abertas</option>
+        <option value="Fechadas">Fechadas</option>
+      </select>
+    </section>
+
+    <section id="workshops" class="workshops section">
+      <div class="container">
+        <h2 class="section-title text-center mb-5" style="color: black">
+          Workshops Disponíveis
+        </h2>
+        <div class="row" id="workshopList">
+          <% workshops.forEach(workshop=> { %>
+            <div class="col-lg-4 col-md-6 mb-4 workshop-card" data-nome="<%= workshop.nome %>"
+              data-duracao="<%= workshop.duracao %>"
+              data-inscricoes="<%= workshop.inscricoes ? 'Abertas' : 'Fechadas' %>">
+              <div class="workshop-info">
+                <img src="/<%= workshop.image %>" alt="<%= workshop.nome %>" class="img-fluid" />
+                <h3>
+                  <%= workshop.nome || 'Título não disponível' %>
+                </h3>
+                <p>
+                  <%= workshop.descricao || 'Descrição não disponível' %>
+                </p>
+                <a href="/workshops/<%= workshop._id %>" class="btn btn-primary">Entrar no Workshop</a>
+                <% if (user && user.role !== 'normal' && user.role !== 'gestor_escolas' && user.role !== 'gestor_universidades' && user.role !== 'gestor_empresas') { %>
+                  <a href="/workshops/edit/<%= workshop._id %>" class="btn btn-warning">Editar</a>
+                  <button class="btn btn-danger delete-btn" data-id="<%= workshop._id %>">Excluir</button>
+                <% } %>
+              </div>
+            </div>
+            <% }); %>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const searchName = document.getElementById("searchName");
+      const filterDuration = document.getElementById("filterDuration");
+      const filterEnrollment = document.getElementById("filterEnrollment");
+      const workshops = document.querySelectorAll(".workshop-card");
+
+      function filterWorkshops() {
+        const name = searchName.value.toLowerCase();
+        const duration = filterDuration.value;
+        const enrollment = filterEnrollment.value;
+
+        workshops.forEach((workshop) => {
+          const workshopName = workshop
+            .getAttribute("data-nome")
+            .toLowerCase();
+          const workshopDuration = workshop.getAttribute("data-duracao");
+          const workshopEnrollment = workshop.getAttribute("data-inscricoes");
+
+          if (
+            (name === "" || workshopName.includes(name)) &&
+            (duration === "" || workshopDuration === duration) &&
+            (enrollment === "" || workshopEnrollment === enrollment)
+          ) {
+            workshop.style.display = "block";
+          } else {
+            workshop.style.display = "none";
+          }
+        });
+      }
+
+      searchName.addEventListener("input", filterWorkshops);
+      filterDuration.addEventListener("change", filterWorkshops);
+      filterEnrollment.addEventListener("change", filterWorkshops);
+    });
+
+    document.querySelectorAll('.delete-btn').forEach(button => {
+      button.addEventListener('click', function () {
+        const workshopId = button.getAttribute('data-id');
+        fetch(`/workshops/delete/${workshopId}`, {
+          method: 'DELETE',
+        })
+          .then(response => response.json())
+          .then(data => {
+            if (data.message === "Workshop deletado com sucesso!") {
+              // Remover o workshop da página
+              button.closest('.workshop-card').remove();
+            } else {
+              alert('Erro ao excluir workshop');
+            }
+          })
+          .catch(err => {
+            console.error('Erro ao excluir workshop:', err);
+            alert('Erro no servidor');
+          });
+      });
+    });
+  </script>
+</body>
+
+</html>

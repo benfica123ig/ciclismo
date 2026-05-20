@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Editar Universidade</title>
+    <link href="/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+
+<body>
+    <div class="container mt-5">
+        <h2>Editar Universidade</h2>
+        <form id="editForm" action="/universidades/<%= universidade._id %>" method="POST">
+            <div class="mb-3">
+                <label for="nome">Nome:</label>
+                <input type="text" id="nome" name="nome" value="<%= universidade.nome %>" class="form-control"
+                    required />
+            </div>
+
+            <div class="mb-3">
+                <label for="descricao">Descrição:</label>
+                <textarea id="descricao" name="descricao" class="form-control"><%= universidade.descricao %></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label for="dificuldade">Dificuldade:</label>
+                <select id="dificuldade" name="dificuldade" class="form-control">
+                    <option value="Baixa" <%=universidade.dificuldade==='Baixa' ? 'selected' : '' %>>Baixa</option>
+                    <option value="Média" <%=universidade.dificuldade==='Média' ? 'selected' : '' %>>Média</option>
+                    <option value="Alta" <%=universidade.dificuldade==='Alta' ? 'selected' : '' %>>Alta</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="qualidade">Qualidade:</label>
+                <select id="qualidade" name="qualidade" class="form-control">
+                    <option value="Baixa" <%=universidade.qualidade==='Baixa' ? 'selected' : '' %>>Baixa</option>
+                    <option value="Média" <%=universidade.qualidade==='Média' ? 'selected' : '' %>>Média</option>
+                    <option value="Alta" <%=universidade.qualidade==='Alta' ? 'selected' : '' %>>Alta</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-success">Salvar Alterações</button>
+            <a href="/universidades" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+
+    <script src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById("editForm").addEventListener("submit", function (event) {
+            event.preventDefault(); // Impede a submissão padrão
+
+            // Altera o método para PUT
+            const form = event.target;
+            const methodInput = document.createElement('input');
+            methodInput.type = 'hidden';
+            methodInput.name = '_method';
+            methodInput.value = 'PUT';
+            form.appendChild(methodInput);
+
+            // Submete o formulário com o método PUT
+            form.submit();
+        });
+    </script>
+</body>
+
+</html>

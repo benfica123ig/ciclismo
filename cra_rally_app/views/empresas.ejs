@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Empresas - eNno Bootstrap Template</title>
+
+  <link href="assets/img/favicon.png" rel="icon" />
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon" />
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin />
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet" />
+  <link href="assets/css/main.css" rel="stylesheet" />
+</head>
+
+<body>
+  <header class="header d-flex align-items-center sticky-top">
+    <div class="container-fluid container-xl d-flex align-items-center">
+      <a href="/index" class="logo d-flex align-items-center me-auto">
+        <h1 class="sitename">
+          <img src="assets/img/logo2-removebg-preview.png" alt="Logo" />
+        </h1>
+      </a>
+      <nav class="navmenu">
+        <ul>
+          <li><a href="/index">Página Inicial</a></li>
+          <li><a href="/escolas">Escolas</a></li>
+          <li><a href="/universidades">Universidades</a></li>
+          <li><a href="/workshops">Workshops</a></li>
+          <li><a href="/empresas" class="active">Empresas</a></li>
+          <li><a href="#contact">Contato</a></li>
+        </ul>
+      </nav>
+      <a class="btn-getstarted" href="/login">Login</a>
+      <a class="btn-getstarted" href="/signup">Sign Up</a>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Verificar se o utilizador tem permissões para criar empresa -->
+    <% if (user && user.role !== 'normal' && user.role !== 'gestor_escolas' && user.role !== 'gestor_workshops' && user.role !== 'gestor_universidades') { %>
+      <center>
+        <a href="/empresas/create" class="btn btn-primary">Criar Empresa</a>
+      </center>
+    <% } %>    
+
+    <section class="search-bar container">
+      <input type="text" id="searchName" placeholder="Filtrar por Nome" class="form-control" />
+      <select id="filterCurso" class="form-control">
+        <option value="">Todos os Cursos</option>
+        <option value="Curso 1">Curso 1</option>
+        <option value="Curso 2">Curso 2</option>
+        <option value="Curso 3">Curso 3</option>
+      </select>
+      <select id="filterDuracao" class="form-control">
+        <option value="">Todas as Durações</option>
+        <option value="4">4 meses</option>
+        <option value="5">5 meses</option>
+        <option value="6">6 meses</option>
+      </select>
+      <input type="number" id="filterReview" placeholder="Filtro por Review" class="form-control" />
+    </section>
+
+    <section id="companies" class="companies section">
+      <div class="container">
+        <h2 class="section-title text-center mb-5" style="color: black">
+          Empresas Disponíveis
+        </h2>
+        <div class="row" id="companyList">
+          <% if (empresas && empresas.length > 0) { %>
+            <% empresas.forEach(function(empresa) { %>
+              <div class="col-lg-4 col-md-6 mb-4 company-card" data-nome="<%= empresa.nome %>"
+                data-curso="<%= empresa.curso %>" data-duracao="<%= empresa.duracao %>"
+                data-review="<%= empresa.review %>">
+                <div class="company-info">
+                  <img src="/<%= empresa.image %>" alt="<%= empresa.nome %>" class="img-fluid" />
+                  <h3>
+                    <%= empresa.nome || 'Nome não disponível' %>
+                  </h3>
+                  <p>Curso: <%= empresa.curso || 'Curso não disponível' %>
+                  </p>
+                  <p>
+                    Duração: <%= empresa.duracao || 'Duração não disponível' %>
+                  </p>
+                  <p>Review: <%= empresa.review || 'Sem review' %>
+                  </p>
+                  <a href="/empresas/<%= empresa._id %>" class="btn btn-primary">Ver Detalhes</a>
+                  <% if (user && user.role !== 'normal' && user.role !== 'gestor_escolas' && user.role !== 'gestor_workshops' && user.role !== 'gestor_universidades') { %>
+                    <a href="/empresas/edit/<%= empresa._id %>" class="btn btn-warning">Editar</a>
+                    <button class="btn btn-danger delete-btn" data-id="<%= empresa._id %>">Excluir</button>
+                  <% } %>                  
+                </div>
+              </div>
+            <% }); %>
+          <% } else { %>
+            <p>Nenhuma empresa encontrada.</p>
+          <% } %>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const searchName = document.getElementById("searchName");
+      const filterCurso = document.getElementById("filterCurso");
+      const filterDuracao = document.getElementById("filterDuracao");
+      const filterReview = document.getElementById("filterReview");
+      const companies = document.querySelectorAll(".company-card");
+
+      function filterCompanies() {
+        const name = searchName.value.toLowerCase();
+        const curso = filterCurso.value;
+        const duracao = filterDuracao.value;
+        const review = filterReview.value;
+
+        companies.forEach((company) => {
+          const companyName = company.getAttribute("data-nome").toLowerCase();
+          const companyCurso = company.getAttribute("data-curso");
+          const companyDuracao = company.getAttribute("data-duracao");
+          const companyReview = company.getAttribute("data-review");
+
+          if (
+            (name === "" || companyName.includes(name)) &&
+            (curso === "" || companyCurso === curso) &&
+            (duracao === "" || companyDuracao === duracao) &&
+            (review === "" || companyReview === review)
+          ) {
+            company.style.display = "block";
+          } else {
+            company.style.display = "none";
+          }
+        });
+      }
+
+      searchName.addEventListener("input", filterCompanies);
+      filterCurso.addEventListener("change", filterCompanies);
+      filterDuracao.addEventListener("change", filterCompanies);
+      filterReview.addEventListener("input", filterCompanies);
+    });
+  </script>
+
+  <script>
+    document.querySelectorAll(".delete-btn").forEach((button) => {
+      button.addEventListener("click", function () {
+        const id = this.getAttribute("data-id");
+
+        if (confirm("Tem certeza que deseja excluir esta empresa?")) {
+          fetch(`/empresas/${id}`, {
+            method: "DELETE",
+          })
+            .then((response) => {
+              if (response.ok) {
+                alert("Empresa excluída com sucesso!");
+                location.reload();
+              } else {
+                alert("Erro ao excluir a empresa.");
+              }
+            })
+            .catch((error) => console.error("Erro:", error));
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

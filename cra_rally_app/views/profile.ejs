@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReadyMarket - Empresas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Favicons -->
+    <link href="assets/img/favicon.png" rel="icon">
+    <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+        rel="stylesheet">
+
+    <!-- Vendor CSS Files -->
+    <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+    <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+    <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+    <!-- Main CSS File -->
+    <link href="/assets/css/main.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <header id="header" class="header d-flex align-items-center sticky-top">
+        <div class="container-fluid container-xl position-relative d-flex justify-content-between align-items-center">
+      
+            <!-- Logo -->
+            <a href="/index" class="logo d-flex align-items-center me-auto">
+              <h1 class="sitename">
+                <img src="assets/img/logo2-removebg-preview.png" alt="Logo">
+              </h1>
+            </a>
+        
+            <!-- Menu de Navegação -->
+            <nav id="navmenu" class="navmenu">
+              <ul class="d-flex justify-content-center">
+                  <li> <a href="/index" class="d-flex justify-content-center">Página Inicial</a></li>
+              </ul>
+              <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+            </nav>
+        </div>
+        <!-- Perfil -->
+        <li class="nav-item">
+            <a class="nav-link" href="/profile">
+              <img src="/assets/img/team/team-1.jpg" alt="Profile Image" class="rounded-circle profile-image">
+            </a>
+        </li>
+    </header>
+                   
+    <!-- Perfil Section -->
+    <section id="profile" class="profile section">
+        <div class="container profile-header">
+            <h1>Meu Perfil</h1>
+            <p>Aqui você pode ver e editar suas informações pessoais.</p>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                <!-- Profile Info -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="profile-info">
+                        <h3>Informações do Perfil</h3>
+                        
+                        <style>
+                            .profile-image {
+                                margin-left: auto;
+                                margin-right: auto;
+                                margin-top: 10px; /* Ajuste o topo conforme necessário */
+                                margin-bottom: 20px; /* Ajuste o espaço inferior conforme necessário */
+                            }
+                        </style>
+                        
+                        <!-- Profile Image -->
+                        <div class="profile-image">
+                            <img src="/assets/img/team/team-1.jpg" alt="Profile Image" class="img-fluid rounded-circle">
+                            <input type="file" id="profile-image-upload" class="form-control-file mt-2" hidden>
+                            <label for="profile-image-upload" class="btn btn-primary btn-sm mt-2" style="background-color: #0B3B5F" >Alterar Foto</label>
+                        </div>
+                        <br><br><br>
+                        
+
+                        <!-- Profile Name -->
+                        <div class="form-group mt-3">
+                            <label for="profile-name">Nome</label>
+                            <input type="text" id="profile-name" class="form-control" value="João Silva">
+                        </div>
+
+                        <!-- Profile Email -->
+                        <div class="form-group">
+                            <label for="profile-email">Email</label>
+                            <input type="email" id="profile-email" class="form-control" value="joao.silva@email.com">
+                        </div>
+
+                        <!-- Profile Phone -->
+                        <div class="form-group">
+                            <label for="profile-phone">Telefone</label>
+                            <input type="tel" id="profile-phone" class="form-control" value="+55 11 99999-9999">
+                        </div>
+
+                        <!-- Profile Address -->
+                        <div class="form-group">
+                            <label for="profile-address">Endereço</label>
+                            <textarea id="profile-address" class="form-control" rows="3">Rua Exemplo, 123</textarea>
+                        </div>
+
+                        <!-- Save Button -->
+                        <button class="btn btn-success mt-3" id="save-profile-btn" style="background-color: #0B3B5F">Salvar Alterações</button>
+                    </div>
+                </div>
+
+                <!-- Profile Tabs -->
+                <div class="col-lg-8 col-md-6">
+                    <div class="profile-tabs">
+                        <ul class="nav nav-tabs" id="profile-tabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <a class="nav-link active" id="profile-overview-tab" data-bs-toggle="tab" href="#profile-overview" role="tab" aria-controls="profile-overview" aria-selected="true">Visão Geral</a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a class="nav-link" id="profile-password-tab" data-bs-toggle="tab" href="#profile-password" role="tab" aria-controls="profile-password" aria-selected="false" >Alterar Senha</a>
+                            </li>
+                        </ul>
+                        
+                        <!-- Tab Content -->
+                        <div class="tab-content" id="profile-tabs-content">
+                            <!-- Overview Tab -->
+                            <div class="tab-pane fade show active" id="profile-overview" role="tabpanel" aria-labelledby="profile-overview-tab">
+                                <div class="form-group">
+                                    <label for="profile-bio">Biografia</label>
+                                    <textarea id="profile-bio" class="form-control" rows="4">Olá, sou João Silva, desenvolvedor web com paixão por tecnologias e aprendizado contínuo.</textarea>
+                                </div>
+                            </div>
+
+                            <!-- Password Tab -->
+                            <div class="tab-pane fade" id="profile-password" role="tabpanel" aria-labelledby="profile-password-tab">
+                                <div class="form-group">
+                                    <label for="current-password">Senha Atual</label>
+                                    <input type="password" id="current-password" class="form-control" placeholder="Digite sua senha atual">
+                                </div>
+                                <div class="form-group">
+                                    <label for="new-password">Nova Senha</label>
+                                    <input type="password" id="new-password" class="form-control" placeholder="Digite a nova senha">
+                                </div>
+                                <div class="form-group">
+                                    <label for="confirm-password">Confirmar Nova Senha</label>
+                                    <input type="password" id="confirm-password" class="form-control" placeholder="Confirme a nova senha">
+                                </div>
+                                <button class="btn btn-warning mt-3" id="change-password-btn" style= "background-color: #0B3B5F " >Alterar Senha</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

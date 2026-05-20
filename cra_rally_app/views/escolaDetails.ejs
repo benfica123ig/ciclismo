@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= escola.nome %></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/assets/css/main.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <% if (typeof message !== 'undefined') { %>
+            <div class="alert alert-success"><%= message %></div>
+        <% } %>
+
+        <h2><%= escola.nome %></h2>
+        <img src="<%= escola.img ? escola.img : '/assets/img/default-school.jpg' %>" class="img-fluid" alt="<%= escola.nome %>">
+        <p><strong>Descrição:</strong> <%= escola.descricao %></p>
+        <p><strong>Região:</strong> <%= escola.regiao %></p>
+        <p><strong>Vagas:</strong> <%= escola.vagas %></p>
+        <p><strong>Tipo:</strong> <%= escola.tipo %></p>
+        <p><strong>Diretor:</strong> <%= escola.diretor %></p>
+        <p><strong>Contato:</strong> <%= escola.n_contacto %></p>
+        <p><strong>Inscrições Abertas:</strong> <%= escola.inscricoes ? 'Sim' : 'Não' %></p>
+
+        <h4>Cursos</h4>
+        <ul>
+            <% escola.cursos.forEach(curso => { %>
+                <li><%= curso.nome %> - <%= curso.anos %> anos (<%= curso.estado %>)</li>
+            <% }); %>
+        </ul>
+
+        <a href="/escolas" class="btn btn-secondary">Voltar</a>
+
+        <% if (user) { %>
+            <% if (!escola.inscritos.includes(user.user_id)) { %>
+                <form action="/escolas/<%= escola._id %>/inscrever" method="POST">
+                    <button type="submit" class="btn btn-primary">Inscrever-se</button>
+                </form>
+            <% } else { %>
+                <p class="text-success">Você já está inscrito nesta escola.</p>
+            <% } %>
+        <% } else { %>
+            <p><a href="/login" class="btn btn-warning">Faça login para se inscrever</a></p>
+        <% } %>
+    </div>
+</body>
+
+</html>
